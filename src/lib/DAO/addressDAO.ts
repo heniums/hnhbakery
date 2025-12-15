@@ -338,6 +338,7 @@ export async function updateAddress(
     const id = arg3 as string;
     const data = arg4;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getAddressRef(groupId, userId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const userRef = arg1 as DocumentReference<User>;

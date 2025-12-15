@@ -262,6 +262,7 @@ export async function updateBillItem(
     const id = arg4 as string;
     const data = arg5 as BillItem;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getBillItemRef(groupId, userId, billId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const billRef = arg1 as DocumentReference<Bill>;

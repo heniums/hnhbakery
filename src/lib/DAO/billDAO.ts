@@ -340,6 +340,7 @@ export async function updateBill(
     const id = arg3 as string;
     const data = arg4;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getBillRef(groupId, userId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const userRef = arg1 as DocumentReference<User>;
@@ -355,7 +356,7 @@ export async function updateBill(
     await updateDoc(getBillRef(billsRef, id), data);
   } else {
     const billRef = arg1 as DocumentReference<Bill>;
-    const data = arg2;
+    const data = arg2 as Bill;
 
     await updateDoc(billRef, data);
   }

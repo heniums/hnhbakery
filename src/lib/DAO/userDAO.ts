@@ -287,15 +287,18 @@ export async function updateUser(
     const groupId = arg1;
     const id = arg2 as string;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getUserRef(groupId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const groupRef = arg1 as DocumentReference<Group>;
     const id = arg2 as string;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getUserRef(groupRef, id), data);
   } else {
     const userRef = arg1 as DocumentReference<User>;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(userRef, data);
   }
 }

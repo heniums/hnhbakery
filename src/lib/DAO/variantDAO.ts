@@ -14,10 +14,7 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { COLLECTION_NAME } from '../constants';
-import {
-  getAllProductSnapshots,
-  getProductRef,
-} from './productDAO';
+import { getAllProductSnapshots, getProductRef } from './productDAO';
 
 export function getVariantsRef(
   productRef: DocumentReference<Product>
@@ -203,15 +200,18 @@ export async function updateVariant(
     const productId = arg2 as string;
     const id = arg3 as string;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getVariantRef(productTypeId, productId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const productRef = arg1 as DocumentReference<Product>;
     const id = arg2 as string;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(getVariantRef(productRef, id), data);
   } else {
     const variantRef = arg1 as DocumentReference<Variant>;
 
+    if (!data) throw new Error('Data is required');
     await updateDoc(variantRef, data);
   }
 }

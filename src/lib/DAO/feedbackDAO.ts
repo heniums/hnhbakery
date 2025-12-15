@@ -183,13 +183,16 @@ export async function updateFeedback(
     const productTypeId = arg1 as string;
     const productId = arg2 as string;
     const id = arg3 as string;
+    if (!data) throw new Error('Data is required');
     await updateDoc(getFeedbackRef(productTypeId, productId, id), data);
   } else if (arg1 instanceof DocumentReference && typeof arg2 === 'string') {
     const productRef = arg1 as DocumentReference<Product>;
     const id = arg2 as string;
+    if (!data) throw new Error('Data is required');
     await updateDoc(getFeedbackRef(productRef, id), data);
   } else {
     const feedbackRef = arg1 as DocumentReference<Feedback>;
+    if (!data) throw new Error('Data is required');
     await updateDoc(feedbackRef, data);
   }
 }
